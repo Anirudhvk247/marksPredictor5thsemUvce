@@ -1,2 +1,2 @@
-flask == 3.0.3 vwersion minimum
-create virtual environment first
+flask == 3.0.3 
+gunicorn
