@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Smart Grade Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Smart Grade Predictor</h1>
+        <p><h2>enter your  your desired CGPA and ur internals marks</h2></p>
+    </div>
+    <form action="/calculate" method="post">
+        <div class="form-grid">
+            <div>
+                <h3 style="color:#4f46e5;">Desired CGPA (7.0 - 10.0)</h3>
+                <input type="number" step="0.1" min="7" max="10" name="desired_cgpa" placeholder=" example 8.5" required>
+                <br>
+                <br>
+                <br>
+                <br>
+                
+                <div class="input-group"><label>CN theory</label><input name="cnd" min="0" max="50" required></div>
+                <div class="input-group"><label>ATCD</label><input name="atcd" min="0" max="50" required></div>
+                <div class="input-group"><label>Summer Internship-2</label><input name="si2" min="0" max="50" required></div>
+            </div>
+            <div>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <div class="input-group"><label>PSP</label><input name="psp" min="0" max="50" required></div>
+                <div class="input-group"><label>DBMS theory</label><input name="dbms" min="0" max="50" required></div>
+                <div class="input-group"><label>CN Lab</label><input name="cnlab" min="0" max="50" required></div>
+                <div class="input-group"><label>DBMS Lab</label><input name="dbmslab" min="0" max="50" required></div>
+                <div class="input-group"><label>EVS</label><input name="evs" min="0" max="50" required></div>
+                <div class="input-group"><label>Python Lab (out of 100)</label><input name="pythonlab" min="0" max="100" required></div>
+            </div>
+        </div>
+        <button type="submit" class="btn">Calculate Required Marks →</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Result - CGPA {{ "%.2f"|format(desired_cgpa) }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Target CGPA: {{ "%.2f"|format(desired_cgpa) }}</h1>
+        <p>Minimum external marks you need to score ur desired cgpa . pls remember u need to score atleast 40 marks in each subject"s external exam to pass)</p>
+    </div>
+    <div class="result-box">
+        <table>
+            <tr><th>Subject</th><th>Internal (/50)</th><th>Required External ≥ (/100)</th></tr>
+            {% for subj in ["CND","ATCD","Summer Internship-2","PSP","DBMS","CN Lab","DBMS Lab","EVS"] %}
+            <tr>
+                <td><strong>{{ subj }}</strong></td>
+                <td>{{ internals[subj] }}/50</td>
+                <td>{{ required[subj] }}</td>
+            </tr>
+            {% endfor %}
+            <tr style="background:#ecfdf5; font-weight:bold;">
+                <td>Python Lab 2 </td>
+                <td colspan="2">{{ python_lab }}/100 → Safe as everybody got above 90!</td>
+            </tr>
+        </table>
+        <button onclick="window.print()" class="print-btn no-print">Download as PDF</button>
+    </div>
+</div>
+</body>
+</html>
